@@ -1,17 +1,25 @@
-import { JSX, memo } from 'react';
-import cn from 'classnames';
-import styles from './Styles.module.scss';
+import { useState } from 'react';
+import { Card } from '../../Layouts/Card';
+import s from './Styles.module.scss';
 
-function LoginComponent(): JSX.Element {
-  /* Для создания события onChange у input используйте следующую конструкцию:
-    <input onChange={e => setValue(e.target.value)} />
+export function Login() {
+  const [login, setLogin] = useState('');
+  const [pass, setPass] = useState('');
 
-    setValue - функция из useState
-  */
-  /* Для очистки значений используйте пример из лекции на 23 слайде: 
-    onClickButton функцию надо наполнить своим содержимым
-  */
-  return <div className={styles.login}></div>;
+  function clear() {
+    setLogin('');
+    setPass('');
+  }
+
+  return (
+    <Card title="Вход">
+      <div className={s.login}>
+        <input type="text" placeholder="Логин" value={login} onChange={e => setLogin(e.target.value)} />
+        <input type="password" placeholder="Пароль" value={pass} onChange={e => setPass(e.target.value)} />
+        <button type="button" onClick={clear}>
+          Войти
+        </button>
+      </div>
+    </Card>
+  );
 }
-
-export const Login = memo(LoginComponent);

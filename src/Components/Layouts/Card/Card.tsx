@@ -1,11 +1,18 @@
-import { JSX, memo } from 'react';
+import { ReactNode } from 'react';
 import cn from 'classnames';
-import styles from './Styles.module.scss';
+import s from './Styles.module.scss';
 
-interface CardProps {}
+type Props = {
+  title: string;
+  children: ReactNode;
+  isHighlighted?: boolean;
+};
 
-function CardComponent(): JSX.Element {
-  return <div className={styles.card}>Card</div>;
+export function Card({ title, children, isHighlighted = false }: Props) {
+  return (
+    <div className={cn(s.card, isHighlighted ? s.green : s.white)}>
+      <h2 className={s.title}>{title}</h2>
+      {children}
+    </div>
+  );
 }
-
-export const Card = memo(CardComponent);

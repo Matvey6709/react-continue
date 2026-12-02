@@ -1,3 +1,17 @@
 .login {
-  
+  display: grid;
+  gap: 10px;
+}
+
+.login input {
+  padding: 10px;
+  border: 1px solid #888;
+  background: white;
+  font-size: 16px;
+}
+
+.login button {
+  padding: 10px;
+  background: #ddd;
+  font-size: 16px;
 }

@@ -1,11 +1,26 @@
-import { JSX, memo } from 'react';
-import cn from 'classnames';
-import styles from './Styles.module.scss';
+import { Card } from '../../Layouts/Card';
+import s from './Styles.module.scss';
 
-interface UserListProps {}
+type User = {
+  id: number;
+  name: string;
+  age: number;
+  city: string;
+};
 
-function UserListComponent(): JSX.Element {
-  return <div className={styles.userList}>UserList</div>;
+type Props = {
+  users: User[];
+};
+
+export function UserList({ users }: Props) {
+  return (
+    <div className={s.userList}>
+      {users.map(u => (
+        <Card key={u.id} title={u.name}>
+          <p>Возраст: {u.age}</p>
+          <p>Город: {u.city}</p>
+        </Card>
+      ))}
+    </div>
+  );
 }
-
-export const UserList = memo(UserListComponent);
